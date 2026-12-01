@@ -13,7 +13,7 @@ RUN ./gradlew bootJar --no-daemon
 FROM eclipse-temurin:27-jdk-ubi10-minimal AS optimizer
 
 WORKDIR /builder
-COPY --from=builder /buildspace/build/libs/changed-petclinic-*-SNAPSHOT.jar application.jar
+COPY --from=builder /workspace/build/libs/changed-petclinic-*-SNAPSHOT.jar application.jar
 
 RUN java -Djarmode=tools -jar application.jar extract --layers --destination layered
 
@@ -30,4 +30,4 @@ EXPOSE 8080
 
 USER 10001:10001
 
-ENTRYPOINT ["java", "-jar", "application.jar"]
+ENTRYPOINT ["java", "-jar", "application.jar", "--spring.profiles.active=postgres"]
