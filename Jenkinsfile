@@ -1,13 +1,16 @@
 pipeline {
     agent {
-        docker { image 'eclipse-temurin:25-jre-noble' }
+        label 'docker-agent'
     }
 
     stages {
-        stage('Build') {
+        stage('Check') {
             steps {
-                sh 'echo "Hello, ephemeral agent here!"'
+                echo "Running on ${env.NODE_NAME}"
+
                 sh 'java -version'
+                sh 'whoami'
+                sh 'hostname'
             }
         }
     }
