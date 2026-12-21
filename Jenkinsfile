@@ -1,6 +1,6 @@
 pipeline {
     agent {
-        docker { image 'clipse-temurin:25-jre-noble' }
+        docker { image 'eclipse-temurin:25-jre-noble' }
     }
 
     stages {
