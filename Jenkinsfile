@@ -1,6 +1,6 @@
 pipeline {
     agent {
-        label 'docker-agent'
+        docker { image 'myjenkins:2.595' }
     }
 
     stages {
