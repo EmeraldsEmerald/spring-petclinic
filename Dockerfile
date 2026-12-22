@@ -1,11 +1,9 @@
-FROM eclipse-temurin:17-jre
+FROM eclipse-temurin:27-jre-ubi10-minimal
 
 WORKDIR /app
 
-COPY build/libs/app.jar app.jar
-
-USER 10001:10001
+COPY build/libs/changed-petclinic-*-SNAPSHOT.jar /app/app.jar
 
 EXPOSE 8080
 
-ENTRYPOINT [ "java", "jar", "/app/app.jar" ]
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]
