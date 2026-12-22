@@ -100,16 +100,16 @@ pipeline {
                 failure {
                     echo "Build failed for ${env.BRANCH_NAME}!"
                 }
-            }
-            cleanup {
-                script {
-                    if (env.IMAGE_TAG && env.REGISTRY) {
-                        def registry = env.REGISTRY.replaceFirst('^https?://', '')
+                cleanup {
+                    script {
+                        if (env.IMAGE_TAG && env.REGISTRY) {
+                            def registry = env.REGISTRY.replaceFirst('^https?://', '')
 
-                        sh """
-                            docker image rm ${registry}/${env.IMAGE_TAG} || true
-                            docker image rm ${env.IMAGE_TAG} || true
-                        """
+                            sh """
+                                docker image rm ${registry}/${env.IMAGE_TAG} || true
+                                docker image rm ${env.IMAGE_TAG} || true
+                            """
+                        }
                     }
                 }
             }
