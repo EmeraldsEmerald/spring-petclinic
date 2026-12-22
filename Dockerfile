@@ -1,6 +1,6 @@
 FROM eclipse-temurin:27-jdk-ubi10-minimal AS builder
 
-WORKDIR /workspace
+WORKDIR /buildspace
 
 COPY gradlew .
 COPY gradle/ gradle/
