@@ -4,13 +4,26 @@ pipeline {
     }
 
     stages {
-        stage('Check') {
+        stage('Check Java') {
             steps {
-                echo "Running on ${env.NODE_NAME}"
-
                 sh 'java -version'
                 sh 'whoami'
                 sh 'hostname'
+            }
+        }
+
+        stage('Check Docker') {
+            steps {
+                sh 'docker version'
+                sh 'docker buildx version'
+                sh 'docker ps'
+                sh 'docker network ls'
+            }
+        }
+
+        stage('Verify execution') {
+            steps {
+                sh 'docker run --rm hello-world'
             }
         }
     }
