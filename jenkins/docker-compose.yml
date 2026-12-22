@@ -1,0 +1,65 @@
+services:
+  jenkins:
+    image: myjenkins:2.595
+    container_name: jenkins
+    depends_on:
+      - jenkins-docker
+    networks:
+      jenkins:
+        ipv4_address: 172.18.0.4
+    environment:
+      DOCKER_HOST: tcp://docker:2376
+      DOCKER_CERT_PATH: /certs/client
+      DOCKER_TLS_VERIFY: "1"
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins-data:/var/jenkins_home
+      - jenkins-docker-certs:/certs/client:ro
+
+  jenkins-docker:
+    image: docker:dind
+    container_name: jenkins-docker
+    environment:
+      DOCKER_TLS_CERTDIR: /certs
+    privileged: true
+    volumes:
+      - jenkins-docker-certs:/certs/client
+      - jenkins-docker-server-certs:/certs/server
+      - jenkins-data:/var/jenkins_home
+    networks:
+      jenkins:
+        aliases:
+          - docker
+    ports:
+      - "2376:2376"
+
+  nexus:
+    image: sonatype/nexus3:latest
+    container_name: nexus
+    restart: unless-stopped
+    environment:
+      INSTALL4J_ADD_VM_PARAMS: "-Xms2703m -Xmx2703m -XX:MaxDirectMemorySize=2703m"
+    networks:
+      - jenkins
+    ports:
+      - "8081:8081"
+      - "8082:8082"
+      - "8083:8083"
+    volumes:
+      - nexus-data:/nexus-data
+
+volumes:
+  jenkins-docker-certs:
+  jenkins-docker-server-certs:
+  jenkins-data:
+  nexus-data:
+
+networks:
+  jenkins:
+    name: jenkins
+    ipam:
+      config:
+        - subnet: 172.18.0.0/16
+          gateway: 172.18.0.1
