@@ -10,8 +10,8 @@ pipeline {
 
     environment {
         IMAGE_NAME = 'spring-petclinic'
-        MAIN_REGISTRY = 'nexus:8082'
-        MR_REGISTRY = 'nexus:8083'
+        MAIN_REGISTRY = 'http://nexus:8082'
+        MR_REGISTRY = 'http://nexus:8083'
     }
 
     stages {
