@@ -24,11 +24,15 @@ gradle.startParameter.excludedTaskNames += [ "checkFormatAot", "checkFormatAotTe
 group = 'com.group.petclinic'
 version = scmVersion.version
 
+// test
+
+/*
 java {
   toolchain {
     languageVersion = JavaLanguageVersion.of(27)
   }
 }
+*/
 
 repositories {
   mavenCentral()
