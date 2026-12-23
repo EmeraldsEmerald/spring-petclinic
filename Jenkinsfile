@@ -64,7 +64,7 @@ pipeline {
                             docker compose up -d postgres
                             docker compose ps
                             docker compose port postgres 5432
-                            docker inspect $(docker compose ps -q postgres) --format '{{(json.NetworkSettings.Ports)}}'
+                            docker inspect $(docker compose ps -q postgres) --format '{{json.NetworkSettings.Ports}}'
                         '''
                     }
 
