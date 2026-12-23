@@ -1,0 +1,3 @@
+Hello, this is a text file.
+It doesn't change the project, but WOULD...
+...still be a change in a Pull/Merge Request.
